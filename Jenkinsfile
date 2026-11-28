@@ -25,9 +25,7 @@ pipeline {
     }
     stage('Deploy') {
       steps {
-        sh 'kubectl apply -f k8s/'
-        sh 'kubectl set image deployment/devops-demo devops-demo=$IMAGE:$BUILD_NUMBER'
-        sh 'kubectl rollout status deployment/devops-demo --timeout=120s'
+        sh '/snap/bin/helm upgrade --install devops-demo devops-chart --set fullnameOverride=devops-demo --set image.tag=$BUILD_NUMBER --wait --timeout 120s'
       }
     }
   }
